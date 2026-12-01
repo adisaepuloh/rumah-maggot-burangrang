@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14532d" />
+  <title>Rumah Maggot Burangrang — Monitoring Produksi</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </div>
+      <h1>Rumah Maggot Burangrang</h1>
+      <p class="login-subtitle">Sistem Pencatatan &amp; Monitoring Produksi Budidaya Maggot BSF</p>
+
+      <form id="login-form" class="form-stack">
+        <div class="form-group">
+          <label for="login-username">Username Pengurus</label>
+          <input type="text" id="login-username" placeholder="Masukkan username (cth: admin)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="alert alert-danger hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Masuk ke Aplikasi</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>Akun Demo Default:</strong><br />
+        Admin: <code>admin</code> / <code>admin123</code><br />
+        Pengurus: <code>pengurus</code> / <code>maggot123</code>
+      </div>
+      <div class="login-footer" id="storage-mode-badge">Mode Penyimpanan: Memeriksa...</div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-menu" class="icon-btn" aria-label="Buka Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+          <div id="topbar-title" class="topbar-title">Dashboard</div>
+          <div class="topbar-sub">Rumah Maggot Burangrang</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="user-pill" class="user-pill">Pengurus</span>
+      </div>
+    </header>
+
+    <!-- Slide-out Navigation Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="nav-drawer" class="nav-drawer">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <span class="drawer-logo">RM</span>
+          <div>
+            <div class="drawer-title">Rumah Maggot</div>
+            <div class="drawer-subtitle">Burangrang • Offline SQLite</div>
+          </div>
+        </div>
+        <button id="btn-close-drawer" class="icon-btn" aria-label="Tutup Menu">&times;</button>
+      </div>
+
+      <div class="drawer-user-info">
+        <div id="drawer-user-name" class="drawer-user-name">-</div>
+        <div id="drawer-user-role" class="drawer-user-role">-</div>
+      </div>
+
+      <nav class="drawer-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <div class="nav-section-label">Operasional Harian</div>
+        <button class="nav-item" data-page="waste">
+          <span class="nav-icon">♻️</span> Data Sampah Organik
+        </button>
+        <button class="nav-item" data-page="feeding">
+          <span class="nav-icon">🥣</span> Data Pakan Harian
+        </button>
+        <button class="nav-item" data-page="cycles">
+          <span class="nav-icon">🔄</span> Siklus Budidaya
+        </button>
+        <button class="nav-item" data-page="harvest">
+          <span class="nav-icon">🧺</span> Data Panen Maggot
+        </button>
+        <button class="nav-item" data-page="kasgot">
+          <span class="nav-icon">🌱</span> Data Kasgot
+        </button>
+        <div class="nav-section-label">Analisis &amp; Master</div>
+        <button class="nav-item" data-page="charts">
+          <span class="nav-icon">📈</span> Grafik Produksi
+        </button>
+        <button class="nav-item" data-page="reports">
+          <span class="nav-icon">📄</span> Laporan &amp; Export
+        </button>
+        <button class="nav-item" data-page="racks">
+          <span class="nav-icon">🗄️</span> Rak &amp; Wadah
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙️</span> Pengaturan &amp; Backup
+        </button>
+      </nav>
+
+      <div class="drawer-footer">
+        <button id="btn-logout" class="btn btn-outline-danger btn-block">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Bottom Navigation Bar (Mobile First) -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item active" data-page="dashboard">
+        <span class="bn-icon">📊</span>
+        <span class="bn-label">Beranda</span>
+      </button>
+      <button class="bottom-nav-item" data-page="feeding">
+        <span class="bn-icon">🥣</span>
+        <span class="bn-label">Pakan</span>
+      </button>
+      <button class="bottom-nav-item" data-page="cycles">
+        <span class="bn-icon">🔄</span>
+        <span class="bn-label">Siklus</span>
+      </button>
+      <button class="bottom-nav-item" data-page="harvest">
+        <span class="bn-icon">🧺</span>
+        <span class="bn-label">Panen</span>
+      </button>
+      <button class="bottom-nav-item" data-page="reports">
+        <span class="bn-icon">📄</span>
+        <span class="bn-label">Laporan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Judul</h3>
+        <button id="modal-close" class="icon-btn">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
